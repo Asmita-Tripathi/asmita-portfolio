@@ -9,11 +9,8 @@ export function Skills() {
 
         <div className="grid gap-5 md:grid-cols-2">
           {Object.entries(skills).map(([group, items]) => (
-            <div key={group} className="card relative p-6 text-center md:p-7">
-              <span className="absolute right-6 top-6 font-mono text-xs text-slate-400 md:right-7 md:top-7">
-                {String(items.length).padStart(2, "0")}
-              </span>
-              <h3 className="px-8 text-lg font-semibold text-ink">{group}</h3>
+            <div key={group} className="card p-6 text-center md:p-7">
+              <h3 className="text-lg font-semibold text-ink">{group}</h3>
               <ul className="mt-5 flex flex-wrap justify-center gap-2">
                 {items.map((skill) => (
                   <li key={skill} className="rounded-lg bg-slate-100 px-3 py-1.5 text-sm text-slate-700 transition-colors hover:bg-blue-50 hover:text-brand">
