@@ -7,7 +7,11 @@ export const projects: Project[] = [
     category: "AI • Full Stack",
     description:
       "AI-powered academic assistant that combines OCR, semantic retrieval, RAG, and question-paper generation to make exam preparation faster and more accessible.",
-    metrics: ["5,000+ questions processed", "95%+ OCR accuracy", "71% immediate usability"],
+    metrics: [
+      "80–85% of questions at the requested Bloom level",
+      "AI judge matched human grading on 24 of 26 questions",
+      "6.6% median OCR character error, vs 18.4% for Tesseract",
+    ],
     tags: ["Next.js", "FastAPI", "PostgreSQL", "Qdrant", "Python", "Tesseract OCR", "LLaMA 3.2", "RAG", "REST APIs"],
     link: { href: "https://prepwise-opal-three.vercel.app", label: "Live demo" },
   },
