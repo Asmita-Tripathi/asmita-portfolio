@@ -56,7 +56,7 @@ export function Navbar() {
           <span className="text-sm font-semibold tracking-tight text-ink">{site.name}</span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map(({ id, label }) => (
             <li key={id}>
               <a
@@ -76,7 +76,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-ink md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-ink lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -89,7 +89,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-slate-200/70 bg-white/95 px-5 pb-6 pt-2 backdrop-blur-xl md:hidden">
+        <div id="mobile-menu" className="border-t border-slate-200/70 bg-white/95 px-5 pb-6 pt-2 backdrop-blur-xl lg:hidden">
           <ul className="flex flex-col">
             {navLinks.map(({ id, label }) => (
               <li key={id}>
