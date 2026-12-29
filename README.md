@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Asmita Tripathi · Portfolio
 
-## Getting Started
+Personal portfolio site, built with Next.js (App Router), React and Tailwind CSS v4.
 
-First, run the development server:
+Live: https://asmita-portfolio-lyart.vercel.app
+
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Path | What it holds |
+| --- | --- |
+| `data/` | All site content: profile, stats, projects, experience, skills, research and certification. Edit these to update the site. |
+| `components/sections/` | One component per page section (Hero, About, Projects, Experience, Skills, Research, Contact). |
+| `components/ui/` | Small shared pieces: logo, section header, tags, icons, copy-email button. |
+| `components/Navbar.tsx` | Sticky navigation with active-section highlight and mobile menu. |
+| `app/layout.tsx` | Fonts and page metadata (title, description, link previews). |
+| `app/icon.svg`, `app/apple-icon.tsx`, `app/opengraph-image.tsx` | Favicon, home-screen icon and the link preview image. |
+| `app/globals.css` | Theme colours and a few shared styles; everything else is Tailwind classes. |
+| `public/` | Photo, research paper and certificate PDFs. |
 
-## Learn More
+## Adding a project
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Add an entry to `data/projects.ts`. The Projects section and the stats pick it up automatically,
+except the "Featured Projects" count in `data/site.ts`, which you update by hand.
