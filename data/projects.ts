@@ -12,7 +12,7 @@ export const projects: Project[] = [
       "AI judge matched human grading on 24 of 26 questions",
       "6.6% median OCR character error, vs 18.4% for Tesseract",
     ],
-    tags: ["Next.js", "FastAPI", "PostgreSQL", "Qdrant", "Python", "Tesseract OCR", "LLaMA 3.2", "RAG", "REST APIs"],
+    tags: ["Next.js", "FastAPI", "PostgreSQL", "Qdrant", "Python", "Nemotron OCR", "Nemotron LLM", "RAG", "REST APIs"],
     link: { href: "https://prepwise-opal-three.vercel.app", label: "Live demo" },
   },
   {
