@@ -33,7 +33,7 @@ export function Research() {
 
             <dl className="grid gap-3 self-center md:col-span-5">
               {publication.stats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4">
+                <div key={s.label} className="flex flex-col-reverse rounded-2xl text-center border border-white/10 bg-white/[0.04] px-5 py-4">
                   <dt className="text-sm text-slate-400">{s.label}</dt>
                   <dd className="text-3xl font-semibold tracking-tight">{s.value}</dd>
                 </div>

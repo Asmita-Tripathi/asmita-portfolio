@@ -62,7 +62,7 @@ export function Hero() {
       <div className="border-y border-slate-200/80 bg-white/70 backdrop-blur">
         <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-5 py-8 md:grid-cols-4 md:px-8">
           {stats.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse">
+            <div key={s.label} className="flex flex-col-reverse text-center">
               <dt className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{s.label}</dt>
               <dd className="text-3xl font-semibold tracking-tight text-ink md:text-4xl">{s.value}</dd>
             </div>
