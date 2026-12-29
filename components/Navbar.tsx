@@ -10,28 +10,35 @@ export function Navbar() {
   const [active, setActive] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
 
-  // Highlight the section that is currently in view.
+  // Track scroll: shadow on the bar, and highlight the link for the section
+  // whose top has passed 40% of the screen height (the one being read).
   useEffect(() => {
-    const sections = navLinks
-      .map(({ id }) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting);
-        if (visible.length > 0) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
+    const tracked = navLinks.flatMap((link) =>
+      link.sections.map((section) => ({ section, link: link.id })),
     );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, []);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const update = () => {
+      setScrolled(window.scrollY > 8);
+
+      const line = window.innerHeight * 0.4;
+      let current = "";
+      for (const { section, link } of tracked) {
+        const el = document.getElementById(section);
+        if (el && el.getBoundingClientRect().top <= line) current = link;
+      }
+      // At the very bottom, the last section is the one in view.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      if (atBottom) current = tracked[tracked.length - 1].link;
+      setActive(current);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   // Close the mobile menu with Escape.
@@ -56,7 +63,7 @@ export function Navbar() {
           <span className="text-sm font-semibold tracking-tight text-ink">{site.name}</span>
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-1 md:flex">
           {navLinks.map(({ id, label }) => (
             <li key={id}>
               <a
@@ -76,7 +83,7 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-ink lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-ink md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -89,7 +96,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-slate-200/70 bg-white/95 px-5 pb-6 pt-2 backdrop-blur-xl lg:hidden">
+        <div id="mobile-menu" className="border-t border-slate-200/70 bg-white/95 px-5 pb-6 pt-2 backdrop-blur-xl md:hidden">
           <ul className="flex flex-col">
             {navLinks.map(({ id, label }) => (
               <li key={id}>
